@@ -16,6 +16,7 @@ func NewRootCmd() *cobra.Command {
 }
 
 func defaultConfigPath() (string, error) {
+	// Return the default config path
 	panic("unimplemented")
 }
 
