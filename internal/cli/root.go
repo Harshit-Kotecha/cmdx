@@ -13,9 +13,17 @@ func NewRootCmd() *cobra.Command {
 	if err != nil {
 		defaultPath = "commands.yaml" // Fallback to a default path if the function is unimplemented
 	}
+
+	root.PersistentFlags().StringVar(&cfgPath, "config", defaultPath, "path to the configuration file")
+
+	root.AddCommand(newAddCmd())
+	root.AddCommand(newListCmd())
+
+	return root
 }
 
 func defaultConfigPath() (string, error) {
+	// Return the default config path
 	panic("unimplemented")
 }
 
